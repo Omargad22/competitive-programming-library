@@ -18,23 +18,65 @@
     Related: 05_data_structures/segment_tree.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <vector>
 
 struct LazySegTree {
     int n;
-    std::vector<long long> tree, lazy;
+    vector<ll> tree, lazy;
 
-    explicit LazySegTree(const std::vector<long long>& a)
+    explicit LazySegTree(const vector<ll>& a)
         : n(static_cast<int>(a.size())),
-          tree(4 * std::max(1, n), 0),
-          lazy(4 * std::max(1, n), 0) {
+          tree(4 * max(1, n), 0),
+          lazy(4 * max(1, n), 0) {
         if (n > 0) build(1, 0, n - 1, a);
     }
 
-    void build(int node, int tl, int tr, const std::vector<long long>& a) {
+    void build(int node, int tl, int tr, const vector<ll>& a) {
         if (tl == tr) {
             tree[node] = a[tl];
             return;
@@ -45,7 +87,7 @@ struct LazySegTree {
         tree[node] = tree[node * 2] + tree[node * 2 + 1];
     }
 
-    void apply(int node, int tl, int tr, long long val) {
+    void apply(int node, int tl, int tr, ll val) {
         tree[node] += val * (tr - tl + 1);
         lazy[node] += val;
     }
@@ -59,12 +101,12 @@ struct LazySegTree {
         }
     }
 
-    void range_add(int l, int r, long long val) {
+    void range_add(int l, int r, ll val) {
         if (l > r || n == 0) return;
         range_add(1, 0, n - 1, l, r, val);
     }
 
-    void range_add(int node, int tl, int tr, int l, int r, long long val) {
+    void range_add(int node, int tl, int tr, int l, int r, ll val) {
         if (l <= tl && tr <= r) {
             apply(node, tl, tr, val);
             return;
@@ -76,16 +118,16 @@ struct LazySegTree {
         tree[node] = tree[node * 2] + tree[node * 2 + 1];
     }
 
-    long long query(int l, int r) {
+    ll query(int l, int r) {
         if (l > r || n == 0) return 0;
         return query(1, 0, n - 1, l, r);
     }
 
-    long long query(int node, int tl, int tr, int l, int r) {
+    ll query(int node, int tl, int tr, int l, int r) {
         if (l <= tl && tr <= r) return tree[node];
         push(node, tl, tr);
         int tm = (tl + tr) / 2;
-        long long res = 0;
+        ll res = 0;
         if (l <= tm) res += query(node * 2, tl, tm, l, r);
         if (r > tm) res += query(node * 2 + 1, tm + 1, tr, l, r);
         return res;
@@ -93,13 +135,13 @@ struct LazySegTree {
 };
 
 int main() {
-    std::vector<long long> a = {1, 2, 3, 4, 5};
+    vector<ll> a = {1, 2, 3, 4, 5};
     LazySegTree st(a);
     assert(st.query(0, 4) == 15);
     st.range_add(1, 3, 10); // [1, 12, 13, 14, 5]
     assert(st.query(0, 4) == 45);
     assert(st.query(2, 4) == 32);
 
-    std::cout << "segment_tree_lazy tests passed\n";
+    cout << "segment_tree_lazy tests passed\n";
     return 0;
 }

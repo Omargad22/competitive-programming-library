@@ -19,17 +19,59 @@
     Related: 06_graph_theory/hamiltonian_path.cpp
 */
 
-#include <algorithm>
-#include <cassert>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
-long long tsp_min_cycle(const std::vector<std::vector<long long>>& dist) {
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+ll tsp_min_cycle(const vector<vector<ll>>& dist) {
     int n = static_cast<int>(dist.size());
     if (n <= 1) return 0;
-    const long long INF = 4e18;
+    const ll INF = 4e18;
     int full = (1 << n) - 1;
-    std::vector<std::vector<long long>> dp(1 << n, std::vector<long long>(n, INF));
+    vector<vector<ll>> dp(1 << n, vector<ll>(n, INF));
     dp[1][0] = 0;
 
     for (int mask = 1; mask <= full; ++mask) {
@@ -39,20 +81,20 @@ long long tsp_min_cycle(const std::vector<std::vector<long long>>& dist) {
             for (int v = 0; v < n; ++v) {
                 if (mask & (1 << v)) continue;
                 int nmask = mask | (1 << v);
-                dp[nmask][v] = std::min(dp[nmask][v], dp[mask][u] + dist[u][v]);
+                dp[nmask][v] = min(dp[nmask][v], dp[mask][u] + dist[u][v]);
             }
         }
     }
 
-    long long ans = INF;
+    ll ans = INF;
     for (int u = 1; u < n; ++u) {
-        ans = std::min(ans, dp[full][u] + dist[u][0]);
+        ans = min(ans, dp[full][u] + dist[u][0]);
     }
     return ans;
 }
 
 int main() {
-    std::vector<std::vector<long long>> dist = {
+    vector<vector<ll>> dist = {
         {0, 10, 15, 20},
         {10, 0, 35, 25},
         {15, 35, 0, 30},
@@ -61,6 +103,6 @@ int main() {
     // Optimal tour: 0 -> 1 -> 3 -> 2 -> 0 = 10 + 25 + 30 + 15 = 80
     assert(tsp_min_cycle(dist) == 80);
 
-    std::cout << "bitmask_dp tests passed\n";
+    cout << "bitmask_dp tests passed\n";
     return 0;
 }

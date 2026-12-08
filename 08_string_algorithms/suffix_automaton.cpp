@@ -21,20 +21,60 @@
     Related: 08_string_algorithms/suffix_array_and_lcp.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <map>
-#include <string>
-#include <vector>
 
 struct SuffixAutomaton {
     struct State {
         int len = 0, link = -1;
-        std::map<char, int> next;
+        map<char, int> next;
     };
 
-    std::vector<State> st;
+    vector<State> st;
     int last = 0;
 
     explicit SuffixAutomaton(int reserve_n = 0) {
@@ -70,15 +110,15 @@ struct SuffixAutomaton {
         last = cur;
     }
 
-    long long count_distinct_substrings() const {
-        long long ans = 0;
+    ll count_distinct_substrings() const {
+        ll ans = 0;
         for (size_t i = 1; i < st.size(); ++i) {
             ans += st[i].len - st[st[i].link].len;
         }
         return ans;
     }
 
-    int longest_common_substring(const std::string& t) const {
+    int longest_common_substring(const string& t) const {
         int v = 0, l = 0, best = 0;
         for (char c : t) {
             while (v != 0 && !st[v].next.count(c)) {
@@ -89,20 +129,20 @@ struct SuffixAutomaton {
                 v = st[v].next.at(c);
                 ++l;
             }
-            best = std::max(best, l);
+            best = max(best, l);
         }
         return best;
     }
 };
 
 int main() {
-    std::string s = "banana";
+    string s = "banana";
     SuffixAutomaton sam(static_cast<int>(s.size()));
     for (char c : s) sam.extend(c);
 
     assert(sam.count_distinct_substrings() == 15);
     assert(sam.longest_common_substring("ananas") == 5); // "anana"
 
-    std::cout << "suffix_automaton tests passed\n";
+    cout << "suffix_automaton tests passed\n";
     return 0;
 }

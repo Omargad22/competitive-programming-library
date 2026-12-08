@@ -23,20 +23,63 @@
     Related: 02_stl/pbds_ordered_set.cpp
 */
 
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <set>
 
 int main() {
-    std::set<int> s = {10, 20, 30, 40};
+    set<int> s = {10, 20, 30, 40};
     auto it = s.lower_bound(25);
     assert(it != s.end() && *it == 30);
 
     // Predecessor of 25 (< 25)
-    assert(it != s.begin() && *std::prev(it) == 20);
+    assert(it != s.begin() && *prev(it) == 20);
 
     // Multiset single-element erase
-    std::multiset<int> ms = {5, 5, 5, 10};
+    multiset<int> ms = {5, 5, 5, 10};
     auto mit = ms.find(5);
     if (mit != ms.end()) ms.erase(mit);
     assert(ms.count(5) == 2);
@@ -45,6 +88,6 @@ int main() {
     ms.erase(5);
     assert(ms.size() == 1 && *ms.begin() == 10);
 
-    std::cout << "set_and_multiset tests passed\n";
+    cout << "set_and_multiset tests passed\n";
     return 0;
 }

@@ -23,12 +23,52 @@
     Related: 02_stl/sorting_algorithms.cpp, 02_stl/priority_queue_usage.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <queue>
-#include <set>
-#include <vector>
 
 struct Task {
     int deadline;
@@ -43,9 +83,9 @@ struct SetCmp {
 };
 
 int main() {
-    // 1. Lambda comparator for std::sort
-    std::vector<Task> tasks = {{3, 10}, {1, 5}, {3, 50}, {2, 20}};
-    std::sort(tasks.begin(), tasks.end(), [](const Task& a, const Task& b) {
+    // 1. Lambda comparator for sort
+    vector<Task> tasks = {{3, 10}, {1, 5}, {3, 50}, {2, 20}};
+    sort(all(tasks), [](const Task& a, const Task& b) {
         if (a.deadline != b.deadline) return a.deadline < b.deadline;
         return a.penalty > b.penalty;
     });
@@ -53,22 +93,22 @@ int main() {
     assert(tasks[2].deadline == 3 && tasks[2].penalty == 50);
 
     // 2. Indirect index sorting
-    std::vector<int> vals = {40, 10, 30, 20};
-    std::vector<int> idx = {0, 1, 2, 3};
-    std::sort(idx.begin(), idx.end(), [&](int i, int j) { return vals[i] < vals[j]; });
-    assert((idx == std::vector<int>{1, 3, 2, 0}));
+    vector<int> vals = {40, 10, 30, 20};
+    vector<int> idx = {0, 1, 2, 3};
+    sort(all(idx), [&](int i, int j) { return vals[i] < vals[j]; });
+    assert((idx == vector<int>{1, 3, 2, 0}));
 
-    // 3. Functor comparator for std::set and std::priority_queue
-    std::set<Task, SetCmp> task_set(tasks.begin(), tasks.end());
+    // 3. Functor comparator for set and priority_queue
+    set<Task, SetCmp> task_set(all(tasks));
     assert(task_set.begin()->deadline == 1);
 
     auto pq_cmp = [](const Task& a, const Task& b) {
         return a.penalty > b.penalty; // min-heap by penalty
     };
-    std::priority_queue<Task, std::vector<Task>, decltype(pq_cmp)> pq(pq_cmp);
+    priority_queue<Task, vector<Task>, decltype(pq_cmp)> pq(pq_cmp);
     for (const auto& t : tasks) pq.push(t);
     assert(pq.top().penalty == 5);
 
-    std::cout << "custom_comparators tests passed\n";
+    cout << "custom_comparators tests passed\n";
     return 0;
 }

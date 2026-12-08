@@ -20,19 +20,60 @@
     Related: 04_number_systems_and_bitmask/bitmask_basics.cpp
 */
 
-#include <cassert>
-#include <cstdint>
-#include <iostream>
+#include <bits/stdc++.h>
+using namespace std;
 
-inline bool has_bit(uint64_t mask, int i) { return (mask >> i) & 1ULL; }
-inline uint64_t set_bit(uint64_t mask, int i) { return mask | (1ULL << i); }
-inline uint64_t clear_bit(uint64_t mask, int i) { return mask & ~(1ULL << i); }
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+inline bool has_bit(uint64_t mask, int i) { return isON(mask, i); }
+inline uint64_t set_bit(uint64_t mask, int i) { return ON(mask, i); }
+inline uint64_t clear_bit(uint64_t mask, int i) { return OFF(mask, i); }
 inline uint64_t toggle_bit(uint64_t mask, int i) { return mask ^ (1ULL << i); }
 
 inline uint64_t lowest_set_bit(uint64_t x) { return x & (~x + 1); } // x & -x
 inline uint64_t clear_lowest_set_bit(uint64_t x) { return x & (x - 1); }
-
-inline bool is_power_of_two(uint64_t x) { return x > 0 && (x & (x - 1)) == 0; }
 
 inline int popcount64(uint64_t x) { return __builtin_popcountll(x); }
 
@@ -66,6 +107,6 @@ int main() {
     assert(lowest_set_bit(12) == 4);
     assert(clear_lowest_set_bit(12) == 8);
 
-    std::cout << "bit_manipulation tests passed\n";
+    cout << "bit_manipulation tests passed\n";
     return 0;
 }

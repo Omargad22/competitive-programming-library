@@ -22,17 +22,58 @@
     Related: 06_graph_theory/hamiltonian_path.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <utility>
-#include <vector>
 
 // Directed Eulerian path/circuit. Returns vertex sequence of size m + 1, or empty if none.
-std::vector<int> euler_directed(int n, const std::vector<std::pair<int, int>>& edges) {
+vector<int> euler_directed(int n, const vector<pair<int, int>>& edges) {
     int m = static_cast<int>(edges.size());
-    std::vector<std::vector<int>> adj(n);
-    std::vector<int> indeg(n, 0), outdeg(n, 0);
+    vector<vector<int>> adj(n);
+    vector<int> indeg(n, 0), outdeg(n, 0);
     for (const auto& [u, v] : edges) {
         adj[u].push_back(v);
         ++outdeg[u];
@@ -51,7 +92,7 @@ std::vector<int> euler_directed(int n, const std::vector<std::pair<int, int>>& e
     }
     if (start == -1) return {0}; // 0 edges
 
-    std::vector<int> st = {start}, path;
+    vector<int> st = {start}, path;
     while (!st.empty()) {
         int u = st.back();
         if (!adj[u].empty()) {
@@ -64,16 +105,16 @@ std::vector<int> euler_directed(int n, const std::vector<std::pair<int, int>>& e
         }
     }
     if (static_cast<int>(path.size()) != m + 1) return {}; // disconnected edges
-    std::reverse(path.begin(), path.end());
+    reverse(all(path));
     return path;
 }
 
 int main() {
-    std::vector<std::pair<int, int>> edges = {{0, 1}, {1, 2}, {2, 0}, {0, 3}};
+    vector<pair<int, int>> edges = {{0, 1}, {1, 2}, {2, 0}, {0, 3}};
     auto path = euler_directed(4, edges);
     assert(path.size() == 5);
     assert(path.front() == 0 && path.back() == 3);
 
-    std::cout << "eulerian_path_circuit tests passed\n";
+    cout << "eulerian_path_circuit tests passed\n";
     return 0;
 }

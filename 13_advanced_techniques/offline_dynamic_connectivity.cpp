@@ -20,15 +20,56 @@
     Related: 05_data_structures/dsu_rollback.cpp
 */
 
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <map>
-#include <utility>
-#include <vector>
 
 struct RollbackDSU {
-    std::vector<int> p;
-    std::vector<std::pair<int, int>> hist;
+    vector<int> p;
+    vector<pair<int, int>> hist;
     int comps;
     explicit RollbackDSU(int n) : p(n, -1), comps(n) {}
     int find(int x) const { while (p[x] >= 0) x = p[x]; return x; }
@@ -36,7 +77,7 @@ struct RollbackDSU {
     void unite(int a, int b) {
         a = find(a); b = find(b);
         if (a == b) return;
-        if (p[a] > p[b]) std::swap(a, b);
+        if (p[a] > p[b]) swap(a, b);
         hist.emplace_back(b, p[b]);
         p[a] += p[b]; p[b] = a;
         --comps;
@@ -51,13 +92,13 @@ struct RollbackDSU {
 
 struct OfflineDynConn {
     int n, T;
-    std::vector<std::vector<std::pair<int, int>>> seg;
-    std::vector<bool> is_query;
-    std::vector<int> ans;
+    vector<vector<pair<int, int>>> seg;
+    vector<bool> is_query;
+    vector<int> ans;
 
-    OfflineDynConn(int n_, int T_) : n(n_), T(T_), seg(4 * std::max(1, T_)), is_query(T_, false), ans(T_, -1) {}
+    OfflineDynConn(int n_, int T_) : n(n_), T(T_), seg(4 * max(1, T_)), is_query(T_, false), ans(T_, -1) {}
 
-    void add_interval(int node, int tl, int tr, int l, int r, std::pair<int, int> e) {
+    void add_interval(int node, int tl, int tr, int l, int r, pair<int, int> e) {
         if (l > r || r < tl || tr < l) return;
         if (l <= tl && tr <= r) { seg[node].push_back(e); return; }
         int tm = (tl + tr) / 2;
@@ -103,6 +144,6 @@ int main() {
     assert(odc.ans[2] == 2);
     assert(odc.ans[4] == 3);
 
-    std::cout << "offline_dynamic_connectivity tests passed\n";
+    cout << "offline_dynamic_connectivity tests passed\n";
     return 0;
 }

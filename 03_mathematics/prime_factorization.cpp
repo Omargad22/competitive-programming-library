@@ -23,13 +23,52 @@
     Related: 03_mathematics/linear_sieve.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <cstdint>
-#include <iostream>
-#include <numeric>
-#include <utility>
-#include <vector>
 
 using u64 = uint64_t;
 using u128 = __uint128_t;
@@ -84,13 +123,13 @@ u64 pollard_rho(u64 n) {
             x = f(x);
             y = f(f(y));
             u64 diff = x > y ? x - y : y - x;
-            d = std::gcd(diff, n);
+            d = __gcd(diff, n);
         }
         if (d < n) return d;
     }
 }
 
-void factorize_64_rec(u64 n, std::vector<u64>& out) {
+void factorize_64_rec(u64 n, vector<u64>& out) {
     if (n <= 1) return;
     if (is_prime_64(n)) {
         out.push_back(n);
@@ -101,11 +140,11 @@ void factorize_64_rec(u64 n, std::vector<u64>& out) {
     factorize_64_rec(n / d, out);
 }
 
-std::vector<std::pair<u64, int>> factorize_64(u64 n) {
-    std::vector<u64> primes;
+vector<pair<u64, int>> factorize_64(u64 n) {
+    vector<u64> primes;
     factorize_64_rec(n, primes);
-    std::sort(primes.begin(), primes.end());
-    std::vector<std::pair<u64, int>> res;
+    sort(all(primes));
+    vector<pair<u64, int>> res;
     for (u64 p : primes) {
         if (res.empty() || res.back().first != p) res.emplace_back(p, 1);
         else ++res.back().second;
@@ -113,9 +152,9 @@ std::vector<std::pair<u64, int>> factorize_64(u64 n) {
     return res;
 }
 
-std::vector<std::pair<long long, int>> factorize_trial(long long n) {
-    std::vector<std::pair<long long, int>> res;
-    for (long long d = 2; d * d <= n; ++d) {
+vector<pair<ll, int>> factorize_trial(ll n) {
+    vector<pair<ll, int>> res;
+    for (ll d = 2; d * d <= n; ++d) {
         if (n % d == 0) {
             int cnt = 0;
             while (n % d == 0) {
@@ -135,12 +174,12 @@ int main() {
     assert(!is_prime_64(561ULL)); // Carmichael number
 
     auto f1 = factorize_trial(360);
-    assert((f1 == std::vector<std::pair<long long, int>>{{2, 3}, {3, 2}, {5, 1}}));
+    assert((f1 == vector<pair<ll, int>>{{2, 3}, {3, 2}, {5, 1}}));
 
     u64 big = 1000000007ULL * 1000000009ULL;
     auto f2 = factorize_64(big);
-    assert((f2 == std::vector<std::pair<u64, int>>{{1000000007ULL, 1}, {1000000009ULL, 1}}));
+    assert((f2 == vector<pair<u64, int>>{{1000000007ULL, 1}, {1000000009ULL, 1}}));
 
-    std::cout << "prime_factorization tests passed\n";
+    cout << "prime_factorization tests passed\n";
     return 0;
 }

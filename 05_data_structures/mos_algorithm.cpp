@@ -21,11 +21,52 @@
     Related: 05_data_structures/mos_with_updates.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <cstdint>
-#include <iostream>
-#include <vector>
 
 inline uint64_t hilbert_order(int x, int y, int pow = 20, int rot = 0) {
     if (pow == 0) return 0;
@@ -48,21 +89,21 @@ struct MoQuery {
 };
 
 // Example: Count distinct elements in [l, r]
-std::vector<int> mo_distinct(const std::vector<int>& a,
-                             const std::vector<std::pair<int, int>>& qs) {
+vector<int> mo_distinct(const vector<int>& a,
+                             const vector<pair<int, int>>& qs) {
     int max_val = 0;
-    for (int x : a) max_val = std::max(max_val, x);
+    for (int x : a) max_val = max(max_val, x);
 
-    std::vector<MoQuery> queries;
+    vector<MoQuery> queries;
     queries.reserve(qs.size());
     for (int i = 0; i < static_cast<int>(qs.size()); ++i) {
         queries.push_back({qs[i].first, qs[i].second, i,
                            hilbert_order(qs[i].first, qs[i].second)});
     }
-    std::sort(queries.begin(), queries.end(),
+    sort(all(queries),
               [](const MoQuery& x, const MoQuery& y) { return x.ord < y.ord; });
 
-    std::vector<int> freq(max_val + 1, 0);
+    vector<int> freq(max_val + 1, 0);
     int distinct = 0;
     auto add = [&](int idx) {
         if (++freq[a[idx]] == 1) ++distinct;
@@ -71,7 +112,7 @@ std::vector<int> mo_distinct(const std::vector<int>& a,
         if (--freq[a[idx]] == 0) --distinct;
     };
 
-    std::vector<int> ans(qs.size());
+    vector<int> ans(qs.size());
     int cur_l = 0, cur_r = -1;
     for (const auto& q : queries) {
         while (cur_l > q.l) add(--cur_l);
@@ -84,11 +125,11 @@ std::vector<int> mo_distinct(const std::vector<int>& a,
 }
 
 int main() {
-    std::vector<int> a = {1, 2, 1, 3, 2, 1, 4};
-    std::vector<std::pair<int, int>> qs = {{0, 2}, {1, 4}, {0, 6}, {3, 6}};
+    vector<int> a = {1, 2, 1, 3, 2, 1, 4};
+    vector<pair<int, int>> qs = {{0, 2}, {1, 4}, {0, 6}, {3, 6}};
     auto ans = mo_distinct(a, qs);
-    assert((ans == std::vector<int>{2, 3, 4, 4}));
+    assert((ans == vector<int>{2, 3, 4, 4}));
 
-    std::cout << "mos_algorithm tests passed\n";
+    cout << "mos_algorithm tests passed\n";
     return 0;
 }

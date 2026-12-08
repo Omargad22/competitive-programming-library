@@ -19,34 +19,76 @@
     Related: 07_dynamic_programming/knuth_optimization.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <vector>
 
 // Example: Partition array into K subarrays minimizing sum of (subarray_sum)^2
-long long min_partition_cost_dc(const std::vector<long long>& a, int K) {
+ll min_partition_cost_dc(const vector<ll>& a, int K) {
     int n = static_cast<int>(a.size());
-    std::vector<long long> pref(n + 1, 0);
+    vector<ll> pref(n + 1, 0);
     for (int i = 0; i < n; ++i) pref[i + 1] = pref[i] + a[i];
 
     auto cost = [&](int l, int r) { // 1-indexed inclusive [l, r]
-        long long s = pref[r] - pref[l - 1];
+        ll s = pref[r] - pref[l - 1];
         return s * s;
     };
 
-    const long long INF = 4e18;
-    std::vector<long long> dp_prev(n + 1, INF), dp_cur(n + 1, INF);
+    const ll INF = 4e18;
+    vector<ll> dp_prev(n + 1, INF), dp_cur(n + 1, INF);
     dp_prev[0] = 0;
 
     auto compute = [&](auto&& self, int l, int r, int opt_l, int opt_r) -> void {
         if (l > r) return;
         int mid = (l + r) / 2;
-        long long best_val = INF;
+        ll best_val = INF;
         int best_j = opt_l;
-        int lim = std::min(mid - 1, opt_r);
+        int lim = min(mid - 1, opt_r);
         for (int j = opt_l; j <= lim; ++j) {
-            long long val = dp_prev[j] + cost(j + 1, mid);
+            ll val = dp_prev[j] + cost(j + 1, mid);
             if (val < best_val) {
                 best_val = val;
                 best_j = j;
@@ -58,9 +100,9 @@ long long min_partition_cost_dc(const std::vector<long long>& a, int K) {
     };
 
     for (int k = 1; k <= K; ++k) {
-        std::fill(dp_cur.begin(), dp_cur.end(), INF);
+        fill(all(dp_cur), INF);
         compute(compute, k, n, k - 1, n - 1);
-        std::swap(dp_prev, dp_cur);
+        swap(dp_prev, dp_cur);
     }
     return dp_prev[n];
 }
@@ -69,6 +111,6 @@ int main() {
     // {1, 2, 3, 4} into K=2 parts: {1,2,3}=6 (36) + {4}=4 (16) = 52
     assert(min_partition_cost_dc({1, 2, 3, 4}, 2) == 52);
 
-    std::cout << "divide_and_conquer_dp tests passed\n";
+    cout << "divide_and_conquer_dp tests passed\n";
     return 0;
 }

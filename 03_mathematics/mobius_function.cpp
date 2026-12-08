@@ -22,15 +22,56 @@
     Related: 03_mathematics/linear_sieve.cpp, 03_mathematics/euler_totient.cpp
 */
 
-#include <algorithm>
-#include <cassert>
-#include <iostream>
-#include <numeric>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
-std::vector<int> mobius_sieve(int n) {
-    std::vector<int> mu(n + 1, 0), primes;
-    std::vector<bool> is_comp(n + 1, false);
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+vector<int> mobius_sieve(int n) {
+    vector<int> mu(n + 1, 0), primes;
+    vector<bool> is_comp(n + 1, false);
     mu[1] = 1;
     for (int i = 2; i <= n; ++i) {
         if (!is_comp[i]) {
@@ -51,10 +92,10 @@ std::vector<int> mobius_sieve(int n) {
     return mu;
 }
 
-// Count pairs (x, y) in [1, n] x [1, m] with gcd(x, y) == 1 in O(min(n, m))
-long long count_coprime_pairs(int n, int m, const std::vector<int>& mu) {
-    int lim = std::min(n, m);
-    long long ans = 0;
+// Count pairs (x, y) in [1, n] x [1, m] with __gcd(x, y) == 1 in O(min(n, m))
+ll count_coprime_pairs(int n, int m, const vector<int>& mu) {
+    int lim = min(n, m);
+    ll ans = 0;
     for (int d = 1; d <= lim; ++d) {
         ans += 1LL * mu[d] * (n / d) * (m / d);
     }
@@ -66,12 +107,12 @@ int main() {
     assert(mu[1] == 1 && mu[2] == -1 && mu[4] == 0 && mu[6] == 1 && mu[30] == -1);
 
     // Brute-force check for coprime pairs in [1..10] x [1..12]
-    long long brute = 0;
+    ll brute = 0;
     for (int i = 1; i <= 10; ++i)
         for (int j = 1; j <= 12; ++j)
-            if (std::gcd(i, j) == 1) ++brute;
+            if (__gcd(i, j) == 1) ++brute;
     assert(count_coprime_pairs(10, 12, mu) == brute);
 
-    std::cout << "mobius_function tests passed\n";
+    cout << "mobius_function tests passed\n";
     return 0;
 }

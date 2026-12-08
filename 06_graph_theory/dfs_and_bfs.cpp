@@ -20,16 +20,56 @@
     Related: 06_graph_theory/zero_one_bfs_and_multisource_bfs.cpp
 */
 
-#include <cassert>
-#include <iostream>
-#include <queue>
-#include <string>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
-std::vector<int> bfs_dist(int n, const std::vector<std::vector<int>>& adj, int src) {
-    std::vector<int> dist(n, -1);
-    std::queue<int> q;
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+vector<int> bfs_dist(int n, const vector<vector<int>>& adj, int src) {
+    vector<int> dist(n, -1);
+    queue<int> q;
     dist[src] = 0;
     q.push(src);
     while (!q.empty()) {
@@ -45,13 +85,13 @@ std::vector<int> bfs_dist(int n, const std::vector<std::vector<int>>& adj, int s
     return dist;
 }
 
-int count_components(int n, const std::vector<std::vector<int>>& adj) {
-    std::vector<bool> vis(n, false);
+int count_components(int n, const vector<vector<int>>& adj) {
+    vector<bool> vis(n, false);
     int comps = 0;
     for (int i = 0; i < n; ++i) {
         if (vis[i]) continue;
         ++comps;
-        std::vector<int> st = {i};
+        vector<int> st = {i};
         vis[i] = true;
         while (!st.empty()) {
             int u = st.back();
@@ -67,7 +107,7 @@ int count_components(int n, const std::vector<std::vector<int>>& adj) {
     return comps;
 }
 
-int count_grid_islands(std::vector<std::string> grid) {
+int count_grid_islands(vector<string> grid) {
     int R = static_cast<int>(grid.size());
     if (R == 0) return 0;
     int C = static_cast<int>(grid[0].size());
@@ -78,7 +118,7 @@ int count_grid_islands(std::vector<std::string> grid) {
         for (int c = 0; c < C; ++c) {
             if (grid[r][c] != '#') continue;
             ++islands;
-            std::queue<std::pair<int, int>> q;
+            queue<pair<int, int>> q;
             grid[r][c] = '.';
             q.emplace(r, c);
             while (!q.empty()) {
@@ -98,18 +138,18 @@ int count_grid_islands(std::vector<std::string> grid) {
 }
 
 int main() {
-    std::vector<std::vector<int>> adj = {{1}, {0, 2}, {1}, {4}, {3}};
+    vector<vector<int>> adj = {{1}, {0, 2}, {1}, {4}, {3}};
     auto d = bfs_dist(5, adj, 0);
-    assert((d == std::vector<int>{0, 1, 2, -1, -1}));
+    assert((d == vector<int>{0, 1, 2, -1, -1}));
     assert(count_components(5, adj) == 2);
 
-    std::vector<std::string> g = {
+    vector<string> g = {
         "##..",
         "#..#",
         "..##"
     };
     assert(count_grid_islands(g) == 2);
 
-    std::cout << "dfs_and_bfs tests passed\n";
+    cout << "dfs_and_bfs tests passed\n";
     return 0;
 }

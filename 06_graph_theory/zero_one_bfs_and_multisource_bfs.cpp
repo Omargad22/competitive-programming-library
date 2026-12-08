@@ -21,18 +21,58 @@
     Related: 06_graph_theory/dfs_and_bfs.cpp, 06_graph_theory/dijkstra.cpp
 */
 
-#include <cassert>
-#include <deque>
-#include <iostream>
-#include <queue>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
-std::vector<int> zero_one_bfs(int n, const std::vector<std::vector<std::pair<int, int>>>& adj,
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+vector<int> zero_one_bfs(int n, const vector<vector<pair<int, int>>>& adj,
                               int src) {
     const int INF = 1e9;
-    std::vector<int> dist(n, INF);
-    std::deque<int> dq;
+    vector<int> dist(n, INF);
+    deque<int> dq;
     dist[src] = 0;
     dq.push_front(src);
 
@@ -50,10 +90,10 @@ std::vector<int> zero_one_bfs(int n, const std::vector<std::vector<std::pair<int
     return dist;
 }
 
-std::vector<int> multi_source_bfs(int n, const std::vector<std::vector<int>>& adj,
-                                  const std::vector<int>& sources) {
-    std::vector<int> dist(n, -1);
-    std::queue<int> q;
+vector<int> multi_source_bfs(int n, const vector<vector<int>>& adj,
+                                  const vector<int>& sources) {
+    vector<int> dist(n, -1);
+    queue<int> q;
     for (int s : sources) {
         if (dist[s] == -1) {
             dist[s] = 0;
@@ -74,16 +114,16 @@ std::vector<int> multi_source_bfs(int n, const std::vector<std::vector<int>>& ad
 }
 
 int main() {
-    std::vector<std::vector<std::pair<int, int>>> adj01(4);
+    vector<vector<pair<int, int>>> adj01(4);
     adj01[0].emplace_back(1, 1);
     adj01[0].emplace_back(2, 0);
     adj01[2].emplace_back(1, 0);
     adj01[1].emplace_back(3, 1);
-    assert((zero_one_bfs(4, adj01, 0) == std::vector<int>{0, 0, 0, 1}));
+    assert((zero_one_bfs(4, adj01, 0) == vector<int>{0, 0, 0, 1}));
 
-    std::vector<std::vector<int>> adj = {{1}, {0, 2}, {1, 3}, {2}};
-    assert((multi_source_bfs(4, adj, {0, 3}) == std::vector<int>{0, 1, 1, 0}));
+    vector<vector<int>> adj = {{1}, {0, 2}, {1, 3}, {2}};
+    assert((multi_source_bfs(4, adj, {0, 3}) == vector<int>{0, 1, 1, 0}));
 
-    std::cout << "zero_one_bfs_and_multisource_bfs tests passed\n";
+    cout << "zero_one_bfs_and_multisource_bfs tests passed\n";
     return 0;
 }

@@ -24,26 +24,67 @@
     Related: 04_number_systems_and_bitmask/xor_basis.cpp
 */
 
-#include <bitset>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <cmath>
-#include <iostream>
-#include <vector>
 
 // Returns 0 (none), 1 (unique), 2 (infinite)
-int gauss_real(std::vector<std::vector<double>> a, std::vector<double>& ans) {
+int gauss_real(vector<vector<double>> a, vector<double>& ans) {
     int n = static_cast<int>(a.size());
     int m = static_cast<int>(a[0].size()) - 1;
     const double EPS = 1e-9;
 
-    std::vector<int> where(m, -1);
+    vector<int> where(m, -1);
     for (int col = 0, row = 0; col < m && row < n; ++col) {
         int sel = row;
         for (int i = row; i < n; ++i) {
-            if (std::abs(a[i][col]) > std::abs(a[sel][col])) sel = i;
+            if (abs(a[i][col]) > abs(a[sel][col])) sel = i;
         }
-        if (std::abs(a[sel][col]) < EPS) continue;
-        std::swap(a[sel], a[row]);
+        if (abs(a[sel][col]) < EPS) continue;
+        swap(a[sel], a[row]);
         where[col] = row;
 
         for (int i = 0; i < n; ++i) {
@@ -62,7 +103,7 @@ int gauss_real(std::vector<std::vector<double>> a, std::vector<double>& ans) {
     for (int i = 0; i < n; ++i) {
         double sum = 0;
         for (int j = 0; j < m; ++j) sum += ans[j] * a[i][j];
-        if (std::abs(sum - a[i][m]) > EPS) return 0;
+        if (abs(sum - a[i][m]) > EPS) return 0;
     }
     for (int i = 0; i < m; ++i) {
         if (where[i] == -1) return 2;
@@ -71,12 +112,12 @@ int gauss_real(std::vector<std::vector<double>> a, std::vector<double>& ans) {
 }
 
 template <int MAXM>
-int gauss_gf2(std::vector<std::bitset<MAXM>> a, int n, int m, std::bitset<MAXM>& ans) {
-    std::vector<int> where(m, -1);
+int gauss_gf2(vector<bitset<MAXM>> a, int n, int m, bitset<MAXM>& ans) {
+    vector<int> where(m, -1);
     for (int col = 0, row = 0; col < m && row < n; ++col) {
         for (int i = row; i < n; ++i) {
             if (a[i][col]) {
-                std::swap(a[i], a[row]);
+                swap(a[i], a[row]);
                 break;
             }
         }
@@ -104,19 +145,19 @@ int gauss_gf2(std::vector<std::bitset<MAXM>> a, int n, int m, std::bitset<MAXM>&
 
 int main() {
     // 2x + y = 5, x - y = 1 => x = 2, y = 1
-    std::vector<std::vector<double>> sys = {{2, 1, 5}, {1, -1, 1}};
-    std::vector<double> ans;
+    vector<vector<double>> sys = {{2, 1, 5}, {1, -1, 1}};
+    vector<double> ans;
     assert(gauss_real(sys, ans) == 1);
-    assert(std::abs(ans[0] - 2.0) < 1e-9 && std::abs(ans[1] - 1.0) < 1e-9);
+    assert(abs(ans[0] - 2.0) < 1e-9 && abs(ans[1] - 1.0) < 1e-9);
 
     // GF(2): x0 ^ x1 = 1, x1 = 1 => x0 = 0, x1 = 1
-    std::vector<std::bitset<16>> gf2(2);
+    vector<bitset<16>> gf2(2);
     gf2[0][0] = 1; gf2[0][1] = 1; gf2[0][2] = 1;
     gf2[1][1] = 1; gf2[1][2] = 1;
-    std::bitset<16> ans2;
+    bitset<16> ans2;
     assert(gauss_gf2<16>(gf2, 2, 2, ans2) == 1);
     assert(ans2[0] == 0 && ans2[1] == 1);
 
-    std::cout << "gaussian_elimination tests passed\n";
+    cout << "gaussian_elimination tests passed\n";
     return 0;
 }

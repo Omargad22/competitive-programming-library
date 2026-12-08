@@ -20,21 +20,61 @@
     Related: 02_stl/priority_queue_usage.cpp
 */
 
-#include <algorithm>
-#include <cassert>
-#include <functional>
-#include <iostream>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
-long long huffman_min_cost(const std::vector<long long>& freq) {
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+ll huffman_min_cost(const vector<ll>& freq) {
     if (freq.size() <= 1) return 0;
-    std::priority_queue<long long, std::vector<long long>, std::greater<long long>> pq(
-        freq.begin(), freq.end());
-    long long cost = 0;
+    priority_queue<ll, vector<ll>, greater<ll>> pq(
+        all(freq));
+    ll cost = 0;
     while (pq.size() > 1) {
-        long long a = pq.top(); pq.pop();
-        long long b = pq.top(); pq.pop();
+        ll a = pq.top(); pq.pop();
+        ll b = pq.top(); pq.pop();
         cost += a + b;
         pq.push(a + b);
     }
@@ -44,14 +84,14 @@ long long huffman_min_cost(const std::vector<long long>& freq) {
 // Minimize sum of completion times: Smith's rule (shortest duration first)
 // Or weighted completion times: sort by duration[i] / weight[i] ascending.
 struct Job {
-    long long dur, weight;
+    ll dur, weight;
 };
 
-long long min_weighted_completion_time(std::vector<Job> jobs) {
-    std::sort(jobs.begin(), jobs.end(), [](const Job& x, const Job& y) {
+ll min_weighted_completion_time(vector<Job> jobs) {
+    sort(all(jobs), [](const Job& x, const Job& y) {
         return x.dur * y.weight < y.dur * x.weight; // avoids floating point!
     });
-    long long t = 0, total = 0;
+    ll t = 0, total = 0;
     for (const auto& j : jobs) {
         t += j.dur;
         total += t * j.weight;
@@ -63,6 +103,6 @@ int main() {
     assert(huffman_min_cost({1, 2, 3, 4}) == 19); // (1+2)=3, (3+3)=6, (6+4)=10 -> 19
     assert(min_weighted_completion_time({{3, 1}, {1, 2}}) == 1 * 2 + 4 * 1);
 
-    std::cout << "huffman_and_exchange_arguments tests passed\n";
+    cout << "huffman_and_exchange_arguments tests passed\n";
     return 0;
 }

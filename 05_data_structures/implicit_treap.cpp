@@ -19,32 +19,72 @@
     Related: 05_data_structures/treap.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <cstdint>
-#include <iostream>
-#include <random>
-#include <vector>
 
 struct ImplicitTreap {
     struct Node {
-        long long val, sum;
+        ll val, sum;
         int sz = 1;
         uint32_t prio;
         bool rev = false;
         Node *l = nullptr, *r = nullptr;
-        Node(long long v, uint32_t p) : val(v), sum(v), prio(p) {}
+        Node(ll v, uint32_t p) : val(v), sum(v), prio(p) {}
     };
 
     Node* root = nullptr;
-    std::mt19937 rng{1337};
+    mt19937 rng{1337};
 
     static int size(Node* t) { return t ? t->sz : 0; }
-    static long long get_sum(Node* t) { return t ? t->sum : 0; }
+    static ll get_sum(Node* t) { return t ? t->sum : 0; }
 
     static void push(Node* t) {
         if (t && t->rev) {
-            std::swap(t->l, t->r);
+            swap(t->l, t->r);
             if (t->l) t->l->rev ^= 1;
             if (t->r) t->r->rev ^= 1;
             t->rev = false;
@@ -88,7 +128,7 @@ struct ImplicitTreap {
         }
     }
 
-    void push_back(long long v) {
+    void push_back(ll v) {
         root = merge(root, new Node(v, rng()));
     }
 
@@ -100,16 +140,16 @@ struct ImplicitTreap {
         root = merge(merge(t1, t2), t3);
     }
 
-    long long range_sum(int l, int r) {
+    ll range_sum(int l, int r) {
         Node *t1, *t2, *t3;
         split(root, l, t1, t2);
         split(t2, r - l + 1, t2, t3);
-        long long ans = get_sum(t2);
+        ll ans = get_sum(t2);
         root = merge(merge(t1, t2), t3);
         return ans;
     }
 
-    void to_vector(Node* t, std::vector<long long>& out) const {
+    void to_vector(Node* t, vector<ll>& out) const {
         if (!t) return;
         push(t);
         to_vector(t->l, out);
@@ -124,10 +164,10 @@ int main() {
     tr.reverse_range(1, 3);                        // [1, 4, 3, 2, 5]
     assert(tr.range_sum(0, 2) == 8);               // 1 + 4 + 3
 
-    std::vector<long long> v;
+    vector<ll> v;
     tr.to_vector(tr.root, v);
-    assert((v == std::vector<long long>{1, 4, 3, 2, 5}));
+    assert((v == vector<ll>{1, 4, 3, 2, 5}));
 
-    std::cout << "implicit_treap tests passed\n";
+    cout << "implicit_treap tests passed\n";
     return 0;
 }

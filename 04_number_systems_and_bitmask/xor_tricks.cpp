@@ -19,12 +19,54 @@
     Related: 04_number_systems_and_bitmask/xor_basis.cpp
 */
 
-#include <cassert>
-#include <iostream>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
-long long xor_1_to_n(long long n) {
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+ll xor_1_to_n(ll n) {
     if (n < 0) return 0;
     switch (n & 3) {
         case 0: return n;
@@ -34,7 +76,7 @@ long long xor_1_to_n(long long n) {
     }
 }
 
-std::pair<int, int> find_two_unique(const std::vector<int>& a) {
+pair<int, int> find_two_unique(const vector<int>& a) {
     int xr = 0;
     for (int x : a) xr ^= x;
     int low_bit = xr & -xr;
@@ -43,12 +85,12 @@ std::pair<int, int> find_two_unique(const std::vector<int>& a) {
         if (x & low_bit) u ^= x;
         else v ^= x;
     }
-    if (u > v) std::swap(u, v);
+    if (u > v) swap(u, v);
     return {u, v};
 }
 
 int main() {
-    long long acc = 0;
+    ll acc = 0;
     for (int i = 0; i <= 50; ++i) {
         acc ^= i;
         assert(xor_1_to_n(i) == acc);
@@ -57,6 +99,6 @@ int main() {
     auto [u, v] = find_two_unique({4, 1, 2, 1, 2, 9});
     assert(u == 4 && v == 9);
 
-    std::cout << "xor_tricks tests passed\n";
+    cout << "xor_tricks tests passed\n";
     return 0;
 }

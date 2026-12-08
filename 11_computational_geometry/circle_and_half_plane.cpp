@@ -19,12 +19,52 @@
     Related: 11_computational_geometry/convex_hull.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <cmath>
-#include <deque>
-#include <iostream>
-#include <vector>
 
 struct P {
     double x, y;
@@ -32,18 +72,18 @@ struct P {
     P operator-(const P& o) const { return {x - o.x, y - o.y}; }
     P operator*(double k) const { return {x * k, y * k}; }
     double cross(const P& o) const { return x * o.y - y * o.x; }
-    double norm() const { return std::hypot(x, y); }
+    double norm() const { return hypot(x, y); }
 };
 
 // Returns number of intersection points (0, 1, 2, or -1 if identical circles)
 int circle_circle_intersect(P c1, double r1, P c2, double r2, P& p1, P& p2) {
     double d = (c2 - c1).norm();
     const double EPS = 1e-9;
-    if (d < EPS && std::abs(r1 - r2) < EPS) return -1;
-    if (d > r1 + r2 + EPS || d < std::abs(r1 - r2) - EPS) return 0;
+    if (d < EPS && abs(r1 - r2) < EPS) return -1;
+    if (d > r1 + r2 + EPS || d < abs(r1 - r2) - EPS) return 0;
     double a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
-    double h2 = std::max(0.0, r1 * r1 - a * a);
-    double h = std::sqrt(h2);
+    double h2 = max(0.0, r1 * r1 - a * a);
+    double h = sqrt(h2);
     P dir = (c2 - c1) * (1.0 / d);
     P mid = c1 + dir * a;
     P perp{-dir.y, dir.x};
@@ -55,7 +95,7 @@ int circle_circle_intersect(P c1, double r1, P c2, double r2, P& p1, P& p2) {
 struct HalfPlane {
     P p, v; // point on line, direction vector (valid region is to the LEFT of v)
     double ang;
-    HalfPlane(P p_, P v_) : p(p_), v(v_), ang(std::atan2(v.y, v.x)) {}
+    HalfPlane(P p_, P v_) : p(p_), v(v_), ang(atan2(v.y, v.x)) {}
     bool out(const P& q) const { return v.cross(q - p) < -1e-9; }
 };
 
@@ -64,16 +104,16 @@ P intersect_hp(const HalfPlane& a, const HalfPlane& b) {
     return a.p + a.v * t;
 }
 
-std::vector<P> half_plane_intersection(std::vector<HalfPlane> hps) {
+vector<P> half_plane_intersection(vector<HalfPlane> hps) {
     const double EPS = 1e-9;
-    std::sort(hps.begin(), hps.end(), [&](const HalfPlane& a, const HalfPlane& b) {
-        if (std::abs(a.ang - b.ang) > EPS) return a.ang < b.ang;
+    sort(all(hps), [&](const HalfPlane& a, const HalfPlane& b) {
+        if (abs(a.ang - b.ang) > EPS) return a.ang < b.ang;
         return a.v.cross(b.p - a.p) > 0; // tighter half-plane comes later
     });
 
-    std::deque<HalfPlane> dq;
+    deque<HalfPlane> dq;
     for (const auto& hp : hps) {
-        if (!dq.empty() && std::abs(dq.back().ang - hp.ang) <= EPS) continue;
+        if (!dq.empty() && abs(dq.back().ang - hp.ang) <= EPS) continue;
         while (dq.size() >= 2 && hp.out(intersect_hp(dq[dq.size() - 2], dq.back()))) {
             dq.pop_back();
         }
@@ -86,7 +126,7 @@ std::vector<P> half_plane_intersection(std::vector<HalfPlane> hps) {
         dq.pop_back();
     }
     if (dq.size() < 3) return {};
-    std::vector<P> poly;
+    vector<P> poly;
     for (size_t i = 0; i < dq.size(); ++i) {
         poly.push_back(intersect_hp(dq[i], dq[(i + 1) % dq.size()]));
     }
@@ -96,10 +136,10 @@ std::vector<P> half_plane_intersection(std::vector<HalfPlane> hps) {
 int main() {
     P i1, i2;
     assert(circle_circle_intersect({0, 0}, 5, {8, 0}, 5, i1, i2) == 2);
-    assert(std::abs(i1.x - 4.0) < 1e-9 && std::abs(std::abs(i1.y) - 3.0) < 1e-9);
+    assert(abs(i1.x - 4.0) < 1e-9 && abs(abs(i1.y) - 3.0) < 1e-9);
 
     // Unit square [0, 1] x [0, 1] via 4 half-planes
-    std::vector<HalfPlane> sq = {
+    vector<HalfPlane> sq = {
         HalfPlane({0, 0}, {1, 0}),  // y >= 0
         HalfPlane({1, 0}, {0, 1}),  // x <= 1
         HalfPlane({1, 1}, {-1, 0}), // y <= 1
@@ -108,6 +148,6 @@ int main() {
     auto poly = half_plane_intersection(sq);
     assert(poly.size() == 4);
 
-    std::cout << "circle_and_half_plane tests passed\n";
+    cout << "circle_and_half_plane tests passed\n";
     return 0;
 }

@@ -20,11 +20,52 @@
     Related: 03_mathematics/integer_sqrt.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <utility>
-#include <vector>
 
 template <class T>
 bool chmin(T& a, const T& b) {
@@ -36,18 +77,18 @@ bool chmax(T& a, const T& b) {
     return a < b ? (a = b, true) : false;
 }
 
-long long ceil_div(long long a, long long b) {
+ll ceil_div(ll a, ll b) {
     assert(b != 0);
-    long long q = a / b;
-    long long r = a % b;
+    ll q = a / b;
+    ll r = a % b;
     if (r != 0 && ((r > 0) == (b > 0))) ++q;
     return q;
 }
 
-long long floor_div(long long a, long long b) {
+ll floor_div(ll a, ll b) {
     assert(b != 0);
-    long long q = a / b;
-    long long r = a % b;
+    ll q = a / b;
+    ll r = a % b;
     if (r != 0 && ((r > 0) != (b > 0))) --q;
     return q;
 }
@@ -63,14 +104,14 @@ int main() {
     assert(floor_div(-7, 3) == -3);
     assert(floor_div(7, -3) == -3);
 
-    assert(std::clamp(15, 0, 10) == 10);
+    assert(clamp(15, 0, 10) == 10);
 
-    int prev = std::exchange(x, 99);
+    int prev = exchange(x, 99);
     assert(prev == 12 && x == 99);
 
-    std::vector<int> v = {2, 4, 6};
-    assert(std::all_of(v.begin(), v.end(), [](int e) { return e % 2 == 0; }));
+    vector<int> v = {2, 4, 6};
+    assert(all_of(all(v), [](int e) { return e % 2 == 0; }));
 
-    std::cout << "useful_cpp_tricks tests passed\n";
+    cout << "useful_cpp_tricks tests passed\n";
     return 0;
 }

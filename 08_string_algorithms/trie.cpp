@@ -18,21 +18,62 @@
     Related: 08_string_algorithms/aho_corasick.cpp, 04_number_systems_and_bitmask/xor_basis.cpp
 */
 
-#include <array>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <string>
-#include <vector>
 
 struct StringTrie {
     struct Node {
-        std::array<int, 26> nxt;
+        array<int, 26> nxt;
         int pass = 0, end = 0;
         Node() { nxt.fill(-1); }
     };
-    std::vector<Node> nodes{Node{}};
+    vector<Node> nodes{Node{}};
 
-    void insert(const std::string& s) {
+    void insert(const string& s) {
         int u = 0;
         ++nodes[u].pass;
         for (char ch : s) {
@@ -47,7 +88,7 @@ struct StringTrie {
         ++nodes[u].end;
     }
 
-    int count_prefix(const std::string& p) const {
+    int count_prefix(const string& p) const {
         int u = 0;
         for (char ch : p) {
             int c = ch - 'a';
@@ -64,7 +105,7 @@ struct BinaryTrie {
         int nxt[2] = {-1, -1};
         int cnt = 0;
     };
-    std::vector<Node> nodes{Node{}};
+    vector<Node> nodes{Node{}};
 
     void add(int x, int delta = 1) {
         int u = 0;
@@ -115,6 +156,6 @@ int main() {
     bt.add(10, -1);              // erase 10
     assert(bt.max_xor(6) == 5);  // 6 ^ 3 = 5
 
-    std::cout << "trie tests passed\n";
+    cout << "trie tests passed\n";
     return 0;
 }

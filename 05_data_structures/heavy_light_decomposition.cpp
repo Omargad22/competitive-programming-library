@@ -20,16 +20,58 @@
     Related: 05_data_structures/segment_tree.cpp, 06_graph_theory/lca_binary_lifting.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <vector>
 
 struct HLD {
     int n, timer = 0;
-    std::vector<std::vector<int>> adj;
-    std::vector<int> parent, depth, heavy, head, pos, sz;
-    std::vector<long long> seg; // simple iterative segtree for sum
+    vector<vector<int>> adj;
+    vector<int> parent, depth, heavy, head, pos, sz;
+    vector<ll> seg; // simple iterative segtree for sum
 
     explicit HLD(int n_)
         : n(n_), adj(n_), parent(n_, -1), depth(n_, 0),
@@ -68,7 +110,7 @@ struct HLD {
         }
     }
 
-    void build(int root = 0, const std::vector<long long>& vals = {}) {
+    void build(int root = 0, const vector<ll>& vals = {}) {
         dfs_sz(root, -1);
         dfs_hld(root, root);
         if (!vals.empty()) {
@@ -77,12 +119,12 @@ struct HLD {
         }
     }
 
-    void seg_update(int p, long long val) {
+    void seg_update(int p, ll val) {
         for (seg[p += n] = val; p > 1; p >>= 1) seg[p >> 1] = seg[p] + seg[p ^ 1];
     }
 
-    long long seg_query(int l, int r) const { // inclusive [l, r]
-        long long res = 0;
+    ll seg_query(int l, int r) const { // inclusive [l, r]
+        ll res = 0;
         for (l += n, r += n + 1; l < r; l >>= 1, r >>= 1) {
             if (l & 1) res += seg[l++];
             if (r & 1) res += seg[--r];
@@ -90,21 +132,21 @@ struct HLD {
         return res;
     }
 
-    void update_node(int u, long long val) { seg_update(pos[u], val); }
+    void update_node(int u, ll val) { seg_update(pos[u], val); }
 
-    long long query_path(int u, int v) const {
-        long long res = 0;
+    ll query_path(int u, int v) const {
+        ll res = 0;
         while (head[u] != head[v]) {
-            if (depth[head[u]] > depth[head[v]]) std::swap(u, v);
+            if (depth[head[u]] > depth[head[v]]) swap(u, v);
             res += seg_query(pos[head[v]], pos[v]);
             v = parent[head[v]];
         }
-        if (depth[u] > depth[v]) std::swap(u, v);
+        if (depth[u] > depth[v]) swap(u, v);
         res += seg_query(pos[u], pos[v]);
         return res;
     }
 
-    long long query_subtree(int u) const {
+    ll query_subtree(int u) const {
         return seg_query(pos[u], pos[u] + sz[u] - 1);
     }
 };
@@ -122,6 +164,6 @@ int main() {
     hld.update_node(1, 100);
     assert(hld.query_path(3, 4) == 40 + 100 + 50);
 
-    std::cout << "heavy_light_decomposition tests passed\n";
+    cout << "heavy_light_decomposition tests passed\n";
     return 0;
 }

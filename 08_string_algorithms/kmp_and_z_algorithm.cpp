@@ -21,14 +21,56 @@
     Related: 08_string_algorithms/aho_corasick.cpp
 */
 
-#include <cassert>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
-std::vector<int> prefix_function(const std::string& s) {
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+vector<int> prefix_function(const string& s) {
     int n = static_cast<int>(s.size());
-    std::vector<int> pi(n, 0);
+    vector<int> pi(n, 0);
     for (int i = 1; i < n; ++i) {
         int j = pi[i - 1];
         while (j > 0 && s[i] != s[j]) j = pi[j - 1];
@@ -38,11 +80,11 @@ std::vector<int> prefix_function(const std::string& s) {
     return pi;
 }
 
-std::vector<int> z_algorithm(const std::string& s) {
+vector<int> z_algorithm(const string& s) {
     int n = static_cast<int>(s.size());
-    std::vector<int> z(n, 0);
+    vector<int> z(n, 0);
     for (int i = 1, l = 0, r = 0; i < n; ++i) {
-        if (i <= r) z[i] = std::min(r - i + 1, z[i - l]);
+        if (i <= r) z[i] = min(r - i + 1, z[i - l]);
         while (i + z[i] < n && s[z[i]] == s[i + z[i]]) ++z[i];
         if (i + z[i] - 1 > r) {
             l = i;
@@ -52,10 +94,10 @@ std::vector<int> z_algorithm(const std::string& s) {
     return z;
 }
 
-std::vector<int> kmp_find_all(const std::string& text, const std::string& pat) {
+vector<int> kmp_find_all(const string& text, const string& pat) {
     if (pat.empty()) return {};
     auto pi = prefix_function(pat);
-    std::vector<int> occ;
+    vector<int> occ;
     int j = 0;
     for (int i = 0; i < static_cast<int>(text.size()); ++i) {
         while (j > 0 && text[i] != pat[j]) j = pi[j - 1];
@@ -69,11 +111,11 @@ std::vector<int> kmp_find_all(const std::string& text, const std::string& pat) {
 }
 
 int main() {
-    assert((prefix_function("aabaaab") == std::vector<int>{0, 1, 0, 1, 2, 2, 3}));
-    assert((z_algorithm("abacaba") == std::vector<int>{0, 0, 1, 0, 3, 0, 1}));
-    assert((kmp_find_all("ababcabcabababd", "ababd") == std::vector<int>{10}));
-    assert((kmp_find_all("aaaaa", "aa") == std::vector<int>{0, 1, 2, 3}));
+    assert((prefix_function("aabaaab") == vector<int>{0, 1, 0, 1, 2, 2, 3}));
+    assert((z_algorithm("abacaba") == vector<int>{0, 0, 1, 0, 3, 0, 1}));
+    assert((kmp_find_all("ababcabcabababd", "ababd") == vector<int>{10}));
+    assert((kmp_find_all("aaaaa", "aa") == vector<int>{0, 1, 2, 3}));
 
-    std::cout << "kmp_and_z_algorithm tests passed\n";
+    cout << "kmp_and_z_algorithm tests passed\n";
     return 0;
 }

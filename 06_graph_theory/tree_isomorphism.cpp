@@ -19,33 +19,74 @@
     Related: 05_data_structures/centroid_decomposition.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <map>
-#include <vector>
 
 struct TreeIso {
-    std::map<std::vector<int>, int> mp;
+    map<vector<int>, int> mp;
 
-    int get_id(const std::vector<int>& children) {
+    int get_id(const vector<int>& children) {
         auto it = mp.find(children);
         if (it != mp.end()) return it->second;
         int id = static_cast<int>(mp.size());
         return mp[children] = id;
     }
 
-    int encode_rooted(int u, int p, const std::vector<std::vector<int>>& adj) {
-        std::vector<int> ch;
+    int encode_rooted(int u, int p, const vector<vector<int>>& adj) {
+        vector<int> ch;
         for (int v : adj[u]) {
             if (v != p) ch.push_back(encode_rooted(v, u, adj));
         }
-        std::sort(ch.begin(), ch.end());
+        sort(all(ch));
         return get_id(ch);
     }
 
-    std::vector<int> find_centroids(int n, const std::vector<std::vector<int>>& adj) {
-        std::vector<int> sz(n, 0), centroids;
+    vector<int> find_centroids(int n, const vector<vector<int>>& adj) {
+        vector<int> sz(n, 0), centroids;
         auto dfs = [&](auto&& self, int u, int p) -> void {
             sz[u] = 1;
             bool is_c = true;
@@ -62,8 +103,8 @@ struct TreeIso {
         return centroids;
     }
 
-    bool are_isomorphic(const std::vector<std::vector<int>>& t1,
-                        const std::vector<std::vector<int>>& t2) {
+    bool are_isomorphic(const vector<vector<int>>& t1,
+                        const vector<vector<int>>& t2) {
         int n = static_cast<int>(t1.size());
         if (n != static_cast<int>(t2.size())) return false;
         if (n <= 1) return true;
@@ -80,14 +121,14 @@ struct TreeIso {
 
 int main() {
     // Two isomorphic 4-vertex star-like/path trees
-    std::vector<std::vector<int>> t1 = {{1, 2, 3}, {0}, {0}, {0}};
-    std::vector<std::vector<int>> t2 = {{2}, {2}, {0, 1, 3}, {2}};
-    std::vector<std::vector<int>> t3 = {{1}, {0, 2}, {1, 3}, {2}}; // path
+    vector<vector<int>> t1 = {{1, 2, 3}, {0}, {0}, {0}};
+    vector<vector<int>> t2 = {{2}, {2}, {0, 1, 3}, {2}};
+    vector<vector<int>> t3 = {{1}, {0, 2}, {1, 3}, {2}}; // path
 
     TreeIso iso;
     assert(iso.are_isomorphic(t1, t2));
     assert(!iso.are_isomorphic(t1, t3));
 
-    std::cout << "tree_isomorphism tests passed\n";
+    cout << "tree_isomorphism tests passed\n";
     return 0;
 }

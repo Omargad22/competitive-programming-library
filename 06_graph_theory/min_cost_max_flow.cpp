@@ -18,41 +18,81 @@
     Related: 06_graph_theory/max_flow_dinic_edmonds_karp.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <queue>
-#include <utility>
-#include <vector>
 
 struct MCMF {
     struct Edge {
         int to, rev;
-        long long cap, cost;
+        ll cap, cost;
     };
 
-    static constexpr long long INF = 4e18;
+    static constexpr ll INF = 4e18;
     int n;
-    std::vector<std::vector<Edge>> adj;
+    vector<vector<Edge>> adj;
 
     explicit MCMF(int n_) : n(n_), adj(n_) {}
 
-    void add_edge(int u, int v, long long cap, long long cost) {
+    void add_edge(int u, int v, ll cap, ll cost) {
         adj[u].push_back({v, static_cast<int>(adj[v].size()), cap, cost});
         adj[v].push_back({u, static_cast<int>(adj[u].size()) - 1, 0, -cost});
     }
 
     // Returns {total_flow, total_cost}
-    std::pair<long long, long long> min_cost_max_flow(int s, int t, long long flow_limit = INF) {
-        long long flow = 0, cost = 0;
-        std::vector<long long> dist(n);
-        std::vector<int> pv(n), pe(n);
-        std::vector<bool> in_q(n);
+    pair<ll, ll> min_cost_max_flow(int s, int t, ll flow_limit = INF) {
+        ll flow = 0, cost = 0;
+        vector<ll> dist(n);
+        vector<int> pv(n), pe(n);
+        vector<bool> in_q(n);
 
         while (flow < flow_limit) {
-            std::fill(dist.begin(), dist.end(), INF);
-            std::fill(in_q.begin(), in_q.end(), false);
-            std::queue<int> q;
+            fill(all(dist), INF);
+            fill(all(in_q), false);
+            queue<int> q;
             dist[s] = 0;
             q.push(s);
             in_q[s] = true;
@@ -76,9 +116,9 @@ struct MCMF {
             }
             if (dist[t] >= INF) break;
 
-            long long push = flow_limit - flow;
+            ll push = flow_limit - flow;
             for (int v = t; v != s; v = pv[v]) {
-                push = std::min(push, adj[pv[v]][pe[v]].cap);
+                push = min(push, adj[pv[v]][pe[v]].cap);
             }
             flow += push;
             cost += push * dist[t];
@@ -104,6 +144,6 @@ int main() {
     // Path 0->1->2->3 (flow 1, cost 3), 0->1->3 (flow 1, cost 4), 0->2->3 (flow 1, cost 3) => flow 3, cost 10
     assert(f == 3 && c == 10);
 
-    std::cout << "min_cost_max_flow tests passed\n";
+    cout << "min_cost_max_flow tests passed\n";
     return 0;
 }

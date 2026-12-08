@@ -20,22 +20,63 @@
     Related: 05_data_structures/li_chao_tree.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <limits>
-#include <set>
 
 struct Line {
-    mutable long long k, m, p;
+    mutable ll k, m, p;
     bool operator<(const Line& o) const { return k < o.k; }
-    bool operator<(long long x) const { return p < x; }
+    bool operator<(ll x) const { return p < x; }
 };
 
-struct LineContainer : std::multiset<Line, std::less<>> {
-    static constexpr long long INF = std::numeric_limits<long long>::max();
+struct LineContainer : multiset<Line, less<>> {
+    static constexpr ll INF = numeric_limits<ll>::max();
 
-    static long long div_floor(long long a, long long b) {
+    static ll div_floor(ll a, ll b) {
         return a / b - ((a ^ b) < 0 && a % b);
     }
 
@@ -46,14 +87,14 @@ struct LineContainer : std::multiset<Line, std::less<>> {
         return x->p >= y->p;
     }
 
-    void add(long long k, long long m) {
+    void add(ll k, ll m) {
         auto z = insert({k, m, 0}), y = z++, x = y;
         while (isect(y, z)) z = erase(z);
         if (x != begin() && isect(--x, y)) isect(x, y = erase(y));
         while ((y = x) != begin() && (--x)->p >= y->p) isect(x, erase(y));
     }
 
-    long long query(long long x) const {
+    ll query(ll x) const {
         assert(!empty());
         auto l = *lower_bound(x);
         return l.k * x + l.m;
@@ -69,6 +110,6 @@ int main() {
     assert(lc.query(3) == 7); // max(7, 7, 6) = 7
     assert(lc.query(5) == 11);
 
-    std::cout << "convex_hull_trick tests passed\n";
+    cout << "convex_hull_trick tests passed\n";
     return 0;
 }

@@ -20,19 +20,61 @@
     Related: 06_graph_theory/lca_binary_lifting.cpp
 */
 
-#include <algorithm>
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <vector>
 
 struct VirtualTreeHelper {
     int n, LOG, timer = 0;
-    std::vector<std::vector<int>> adj, up;
-    std::vector<int> tin, tout, depth;
+    vector<vector<int>> adj, up;
+    vector<int> tin, tout, depth;
 
     explicit VirtualTreeHelper(int n_) : n(n_), LOG(1), adj(n_), tin(n_), tout(n_), depth(n_, 0) {
         while ((1 << LOG) <= n) ++LOG;
-        up.assign(LOG, std::vector<int>(n_, 0));
+        up.assign(LOG, vector<int>(n_, 0));
     }
 
     void add_edge(int u, int v) { adj[u].push_back(v); adj[v].push_back(u); }
@@ -61,19 +103,19 @@ struct VirtualTreeHelper {
     }
 
     // Returns {root, list_of_{parent, child}_directed_edges}
-    std::pair<int, std::vector<std::pair<int, int>>> build_virtual_tree(std::vector<int> nodes) const {
+    pair<int, vector<pair<int, int>>> build_virtual_tree(vector<int> nodes) const {
         if (nodes.empty()) return {-1, {}};
         auto cmp = [&](int a, int b) { return tin[a] < tin[b]; };
-        std::sort(nodes.begin(), nodes.end(), cmp);
-        nodes.erase(std::unique(nodes.begin(), nodes.end()), nodes.end());
+        sort(all(nodes), cmp);
+        nodes.erase(unique(all(nodes)), nodes.end());
 
         int k = static_cast<int>(nodes.size());
         for (int i = 0; i + 1 < k; ++i) nodes.push_back(lca(nodes[i], nodes[i + 1]));
-        std::sort(nodes.begin(), nodes.end(), cmp);
-        nodes.erase(std::unique(nodes.begin(), nodes.end()), nodes.end());
+        sort(all(nodes), cmp);
+        nodes.erase(unique(all(nodes)), nodes.end());
 
-        std::vector<std::pair<int, int>> edges;
-        std::vector<int> st = {nodes[0]};
+        vector<pair<int, int>> edges;
+        vector<int> st = {nodes[0]};
         for (size_t i = 1; i < nodes.size(); ++i) {
             int u = nodes[i];
             while (!is_anc(st.back(), u)) st.pop_back();
@@ -95,6 +137,6 @@ int main() {
     // LCAs add 1 and 0 -> virtual tree has {0, 1, 3, 4, 6} -> 4 edges
     assert(root == 0 && edges.size() == 4);
 
-    std::cout << "virtual_tree tests passed\n";
+    cout << "virtual_tree tests passed\n";
     return 0;
 }

@@ -21,18 +21,59 @@
     Related: 08_string_algorithms/suffix_automaton.cpp
 */
 
-#include <algorithm>
-#include <cassert>
-#include <iostream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
-std::vector<int> lis_reconstruct(const std::vector<int>& a) {
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
+#include <cassert>
+
+vector<int> lis_reconstruct(const vector<int>& a) {
     int n = static_cast<int>(a.size());
     if (n == 0) return {};
-    std::vector<int> tails_val, tails_idx, parent(n, -1);
+    vector<int> tails_val, tails_idx, parent(n, -1);
     for (int i = 0; i < n; ++i) {
-        auto it = std::lower_bound(tails_val.begin(), tails_val.end(), a[i]);
+        auto it = lower_bound(all(tails_val), a[i]);
         int pos = static_cast<int>(it - tails_val.begin());
         if (it == tails_val.end()) {
             tails_val.push_back(a[i]);
@@ -43,51 +84,51 @@ std::vector<int> lis_reconstruct(const std::vector<int>& a) {
         }
         if (pos > 0) parent[i] = tails_idx[pos - 1];
     }
-    std::vector<int> res;
+    vector<int> res;
     for (int cur = tails_idx.back(); cur != -1; cur = parent[cur]) {
         res.push_back(a[cur]);
     }
-    std::reverse(res.begin(), res.end());
+    reverse(all(res));
     return res;
 }
 
-int lcs_length(const std::string& a, const std::string& b) {
+int lcs_length(const string& a, const string& b) {
     int n = static_cast<int>(a.size()), m = static_cast<int>(b.size());
-    std::vector<int> dp(m + 1, 0), ndp(m + 1, 0);
+    vector<int> dp(m + 1, 0), ndp(m + 1, 0);
     for (int i = 1; i <= n; ++i) {
         for (int j = 1; j <= m; ++j) {
             if (a[i - 1] == b[j - 1]) ndp[j] = dp[j - 1] + 1;
-            else ndp[j] = std::max(dp[j], ndp[j - 1]);
+            else ndp[j] = max(dp[j], ndp[j - 1]);
         }
-        std::swap(dp, ndp);
+        swap(dp, ndp);
     }
     return dp[m];
 }
 
-int edit_distance(const std::string& a, const std::string& b) {
+int edit_distance(const string& a, const string& b) {
     int n = static_cast<int>(a.size()), m = static_cast<int>(b.size());
-    std::vector<int> dp(m + 1), ndp(m + 1);
+    vector<int> dp(m + 1), ndp(m + 1);
     for (int j = 0; j <= m; ++j) dp[j] = j;
     for (int i = 1; i <= n; ++i) {
         ndp[0] = i;
         for (int j = 1; j <= m; ++j) {
             if (a[i - 1] == b[j - 1]) ndp[j] = dp[j - 1];
-            else ndp[j] = 1 + std::min({dp[j], ndp[j - 1], dp[j - 1]});
+            else ndp[j] = 1 + min({dp[j], ndp[j - 1], dp[j - 1]});
         }
-        std::swap(dp, ndp);
+        swap(dp, ndp);
     }
     return dp[m];
 }
 
-int longest_common_substring(const std::string& a, const std::string& b) {
+int longest_common_substring(const string& a, const string& b) {
     int n = static_cast<int>(a.size()), m = static_cast<int>(b.size());
-    std::vector<int> dp(m + 1, 0);
+    vector<int> dp(m + 1, 0);
     int best = 0;
     for (int i = 1; i <= n; ++i) {
         for (int j = m; j >= 1; --j) {
             if (a[i - 1] == b[j - 1]) {
                 dp[j] = dp[j - 1] + 1;
-                best = std::max(best, dp[j]);
+                best = max(best, dp[j]);
             } else {
                 dp[j] = 0;
             }
@@ -105,6 +146,6 @@ int main() {
     assert(edit_distance("kitten", "sitting") == 3);
     assert(longest_common_substring("abcdef", "zcdemf") == 3); // "cde"
 
-    std::cout << "lis_and_lcs tests passed\n";
+    cout << "lis_and_lcs tests passed\n";
     return 0;
 }

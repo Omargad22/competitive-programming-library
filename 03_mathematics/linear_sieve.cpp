@@ -20,14 +20,57 @@
     Related: 03_mathematics/prime_factorization.cpp, 03_mathematics/mobius_function.cpp
 */
 
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <iostream>
-#include <vector>
 
 struct LinearSieve {
     int n;
-    std::vector<int> spf;
-    std::vector<int> primes;
+    vector<int> spf;
+    vector<int> primes;
 
     explicit LinearSieve(int max_n) : n(max_n), spf(max_n + 1, 0) {
         for (int i = 2; i <= n; ++i) {
@@ -44,8 +87,8 @@ struct LinearSieve {
 
     bool is_prime(int x) const { return x >= 2 && spf[x] == x; }
 
-    std::vector<int> factorize_spf(int x) const {
-        std::vector<int> factors;
+    vector<int> factorize_spf(int x) const {
+        vector<int> factors;
         while (x > 1) {
             factors.push_back(spf[x]);
             x /= spf[x];
@@ -58,8 +101,8 @@ int main() {
     LinearSieve ls(100);
     assert(ls.primes.size() == 25);
     assert(ls.is_prime(97) && !ls.is_prime(1) && !ls.is_prime(91));
-    assert((ls.factorize_spf(60) == std::vector<int>{2, 2, 3, 5}));
+    assert((ls.factorize_spf(60) == vector<int>{2, 2, 3, 5}));
 
-    std::cout << "linear_sieve tests passed\n";
+    cout << "linear_sieve tests passed\n";
     return 0;
 }

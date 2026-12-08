@@ -23,12 +23,55 @@
     Related: 01_cpp_fundamentals/fast_io.cpp, 09_searching_and_sorting/binary_and_ternary_search.cpp
 */
 
+#include <bits/stdc++.h>
+using namespace std;
+
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+
+#define IOS                  \
+    ios::sync_with_stdio(0); \
+    cin.tie(0);              \
+    cout.tie(0);
+
+#define ll long long
+#define ld long double
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define ON(n, k) ((n) | (1LL << (k)))
+#define OFF(n, k) ((n) & ~(1LL << (k)))
+#define Flip(n, k) ((n) ^ (1 << (k)))
+#define Gray(n) ((n) ^ (n >> 1))
+#define isON(n, k) (((n) >> (k)) & 1)
+
+#define fx(s) fixed << setprecision(s)
+#define dpp(arr, val) memset(arr, val, sizeof(arr))
+
+#define lcm(a, b) (a / __gcd(a, b)) * b
+#define is_power_of_two(n) (n && ((n & n - 1) == 0))
+
+#define endl "\n"
+
+const ll N = 4e5 + 10;
+const ll M = 1e2 + 1;
+const ll mod = 1e9 + 7;
+const ll OO = 0x3f3f3f3f;
+const ll Log = 20;
+const ll SQ = 317;
+
+int dx[] = {0, 0, 1, -1, 1, 1, -1, -1};
+int dy[] = {1, -1, 0, 0, 1, -1, 1, -1};
+
+const double PI = acos(-1);
+
+using cd = complex<double>;
 #include <cassert>
-#include <functional>
-#include <iostream>
 
 // Generic binary search interactive solver decoupled from stdin/stdout for unit testing
-int solve_guess_number(int lo, int hi, const std::function<int(int)>& ask) {
+int solve_guess_number(int lo, int hi, const function<int(int)>& ask) {
     int ans = lo;
     while (lo <= hi) {
         int mid = lo + (hi - lo) / 2;
@@ -44,11 +87,12 @@ int solve_guess_number(int lo, int hi, const std::function<int(int)>& ask) {
     return ans;
 }
 
-// Example real judge interaction wrapper:
+// Example real judge interaction wrapper (note: endl is "\n" in template, so flush explicitly!):
 // int ask_judge(int x) {
-//     std::cout << "? " << x << std::endl; // flushes automatically
+//     cout << "? " << x << endl;
+//     cout.flush();
 //     int res;
-//     if (!(std::cin >> res) || res == -2) std::exit(0);
+//     if (!(cin >> res) || res == -2) exit(0);
 //     return res;
 // }
 
@@ -65,6 +109,6 @@ int main() {
     int found = solve_guess_number(1, 100, mock_judge);
     assert(found == secret && queries <= 7);
 
-    std::cout << "interactive_protocol tests passed\n";
+    cout << "interactive_protocol tests passed\n";
     return 0;
 }
