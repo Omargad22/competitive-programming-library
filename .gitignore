@@ -1,0 +1,32 @@
+# Compiled binaries and object files
+*.exe
+*.out
+*.o
+*.obj
+*.bin
+*.a
+*.so
+*.dll
+*.dylib
+
+# Debug symbols
+*.dSYM/
+*.pdb
+*.ilk
+
+# Temporary test outputs
+/build/
+/tmp/
+__pycache__/
+*.pyc
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

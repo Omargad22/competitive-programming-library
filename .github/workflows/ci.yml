@@ -1,0 +1,20 @@
+name: C++17 & C++20 Build and Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        std: [c++17, c++20]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install g++
+        run: sudo apt-get update && sudo apt-get install -y g++
+      - name: Compile and run all standalone files (${{ matrix.std }})
+        run: python3 scripts/validate.py --std ${{ matrix.std }}
